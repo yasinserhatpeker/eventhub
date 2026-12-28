@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Biletleme Sistemleri ve Güvenli Bilet Alma | EventHub</title>
+    <meta
+      name="description"
+      content="Online biletleme sistemleri nasıl çalışır? Güvenli bilet alma, iade, karekodlu bilet ve organizatörler için sistem seçme ölçütleri."
+    />
+    <link
+      rel="canonical"
+      href="https://yasinserhatpeker.github.io/eventhub/blog-online-biletleme-sistemleri.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="EventHub" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta
+      property="og:title"
+      content="Online Biletleme Sistemleri ve Güvenli Bilet Alma | EventHub"
+    />
+    <meta
+      property="og:description"
+      content="Online biletleme sistemleri nasıl çalışır? Güvenli bilet alma, iade, karekodlu bilet ve organizatörler için sistem seçme ölçütleri."
+    />
+    <meta
+      property="og:url"
+      content="https://yasinserhatpeker.github.io/eventhub/blog-online-biletleme-sistemleri.html"
+    />
+    <meta
+      property="og:image"
+      content="https://yasinserhatpeker.github.io/eventhub/img/bilet.webp"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c03a1c'/%3E%3Cpath d='M10 8h12v4h-8v2h7v4h-7v2h8v4H10z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Online Biletleme Sistemleri: Güvenli Bilet Alma Rehberi",
+        "description": "Online biletleme sistemleri nasıl çalışır? Güvenli bilet alma, iade, karekodlu bilet ve organizatörler için sistem seçme ölçütleri.",
+        "image": "https://yasinserhatpeker.github.io/eventhub/img/bilet.webp",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "inLanguage": "tr",
+        "mainEntityOfPage": "https://yasinserhatpeker.github.io/eventhub/blog-online-biletleme-sistemleri.html",
+        "author": {
+          "@type": "Organization",
+          "name": "EventHub",
+          "url": "https://yasinserhatpeker.github.io/eventhub/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "EventHub",
+          "url": "https://yasinserhatpeker.github.io/eventhub/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Ana Sayfa",
+            "item": "https://yasinserhatpeker.github.io/eventhub/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://yasinserhatpeker.github.io/eventhub/blog.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Online Biletleme Sistemleri: Güvenli Bilet Alma Rehberi",
+            "item": "https://yasinserhatpeker.github.io/eventhub/blog-online-biletleme-sistemleri.html"
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --ink: #12302b;
+        --red: #c03a1c;
+        --yel: #f4c542;
+        --tint: #eaf1ee;
+        --line: #bccbc6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          1.0625rem/1.6 "Avenir Next",
+          Avenir,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.12;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 4.2rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      .sar {
+        width: min(1160px, 92vw);
+        margin-inline: auto;
+      }
+      .atla {
+        position: absolute;
+        left: -999px;
+      }
+      .atla:focus {
+        left: 1rem;
+        top: 1rem;
+        background: #fff;
+        padding: 0.6rem 1rem;
+        z-index: 9;
+      }
+      .ust {
+        border-bottom: 2px solid var(--ink);
+      }
+      .ust .sar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 68px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 800;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .ust ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .ust nav > ul {
+        display: flex;
+        gap: 1.8rem;
+      }
+      .ust li {
+        position: relative;
+      }
+      .ust nav a {
+        display: block;
+        padding: 0.65rem 0;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .ust nav a:hover,
+      .ust [aria-current] {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+      }
+      .menu-ac {
+        display: none;
+        font: inherit;
+        font-weight: 700;
+        color: inherit;
+        background: none;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        padding: 0.4rem 0.9rem;
+      }
+      .btn {
+        display: inline-block;
+        font: inherit;
+        font-weight: 700;
+        color: #fff;
+        background: var(--red);
+        border: 0;
+        border-radius: 6px;
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--ink);
+      }
+      .alt {
+        background: var(--ink);
+        color: #fff;
+        margin-top: 5rem;
+        padding: 3rem 0 2rem;
+        font-size: 1rem;
+      }
+      .alt ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .alt nav > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 2.6rem;
+      }
+      .alt a {
+        display: inline-block;
+        padding: 0.3rem 0;
+        text-decoration: none;
+      }
+      .alt a:hover {
+        text-decoration: underline;
+      }
+      .alt li li a {
+        color: #c9dad5;
+      }
+      .alt p {
+        max-width: 75ch;
+        margin: 1rem 0 0;
+        color: #c9dad5;
+      }
+      .alt nav {
+        padding-bottom: 1.6rem;
+        border-bottom: 1px solid #47645e;
+      }
+      @media (min-width: 761px) {
+        .ust li ul {
+          position: absolute;
+          left: -1rem;
+          top: 100%;
+          z-index: 5;
+          min-width: 11rem;
+          padding: 0.4rem 1rem;
+          background: #fff;
+          border: 2px solid var(--ink);
+          border-radius: 6px;
+          visibility: hidden;
+          opacity: 0;
+        }
+        .ust li:hover ul,
+        .ust li:focus-within ul {
+          visibility: visible;
+          opacity: 1;
+        }
+      }
+      @media (max-width: 760px) {
+        .menu-ac {
+          display: block;
+        }
+        .ust nav {
+          display: none;
+          width: 100%;
+          padding-bottom: 1rem;
+        }
+        .ust nav.acik {
+          display: block;
+        }
+        .ust nav > ul {
+          display: block;
+        }
+        .ust li ul {
+          padding-left: 1.2rem;
+        }
+      }
+      .yol {
+        padding: 1.4rem 0;
+        font-size: 1rem;
+      }
+      .yazi {
+        max-width: 46rem;
+      }
+      .yazi h1 {
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+      }
+      .yazi h2 {
+        margin: 3rem 0 0;
+        scroll-margin-top: 1rem;
+      }
+      .yazi h3 {
+        font-size: 1.25rem;
+        margin: 2rem 0 0;
+      }
+      .yazi p {
+        margin: 0.8rem 0 0;
+      }
+      .yazi ul,
+      .yazi ol {
+        margin: 0.8rem 0 0;
+        padding-left: 1.3rem;
+      }
+      .yazi li {
+        margin-top: 0.35rem;
+      }
+      .yazi img {
+        width: 100%;
+        margin-top: 1.5rem;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+      }
+      .yazi details {
+        margin-top: 1.8rem;
+        padding: 1rem 1.3rem;
+        background: var(--tint);
+        border-radius: 10px;
+      }
+      .yazi summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <header class="ust">
+      <div class="sar">
+        <a class="logo" href="index.html">EventHub</a>
+        <button
+          class="menu-ac"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          onclick="
+            this.setAttribute(
+              'aria-expanded',
+              document.getElementById('menu').classList.toggle('acik'),
+            )
+          "
+        >
+          Menü
+        </button>
+        <nav id="menu" aria-label="Ana menü">
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li>
+              <a href="etkinlikler.html">Etkinlikler</a>
+              <ul>
+                <li><a href="etkinlikler.html?tur=konser">Konserler</a></li>
+                <li><a href="etkinlikler.html?tur=seminer">Seminerler</a></li>
+                <li><a href="etkinlikler.html?tur=festival">Festivaller</a></li>
+                <li><a href="etkinlikler.html?tur=tiyatro">Tiyatro</a></li>
+              </ul>
+            </li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <div class="sar">
+        <nav class="yol" aria-label="Sayfa yolu">
+          <a href="index.html">Ana Sayfa</a> / <a href="blog.html">Blog</a> /
+          Online Biletleme Sistemleri
+        </nav>
+        <article class="yazi">
+          <h1>Online Biletleme Sistemleri: Güvenli Bilet Alma Rehberi</h1>
+          <p class="tarih"><time datetime="2026-12-28">28 Aralık 2026</time></p>
+          <img
+            src="img/bilet.webp"
+            srcset="img/bilet-480.webp 480w, img/bilet.webp 960w"
+            sizes="(max-width: 800px) 92vw, 736px"
+            width="960"
+            height="600"
+            alt="Karekodlu iki etkinlik bileti çizimi"
+            fetchpriority="high"
+          />
+          <p>
+            Online biletleme sistemleri, etkinliği bulmaktan salona girmeye
+            kadar bütün süreci birkaç dokunuşa indirir. Gişe önünde sıra
+            beklemek yerine koltuğunuzu evden seçer, biletinizi telefonunuzda
+            taşırsınız. Kolaylığın yanında dikkat edilmesi gereken noktalar da
+            vardır: hizmet bedeli, iade koşulları, sahte siteler ve kişisel
+            verilerin korunması.
+          </p>
+          <p>
+            Bu yazıda online biletleme sistemlerinin nasıl çalıştığını, güvenli
+            alışverişin püf noktalarını ve organizatörlerin sistem seçerken
+            nelere bakması gerektiğini anlatıyoruz.
+          </p>
+          <details>
+            <summary>İçindekiler</summary>
+            <ul>
+              <li>
+                <a href="#online-biletleme-sistemi-nedir"
+                  >Online biletleme sistemi nedir?</a
+                >
+              </li>
+              <li>
+                <a href="#online-bilet-satin-alma-sureci"
+                  >Online bilet satın alma süreci</a
+                >
+              </li>
+              <li>
+                <a href="#online-biletlemenin-avantajlari"
+                  >Online biletlemenin avantajları</a
+                >
+              </li>
+              <li>
+                <a href="#guvenli-bilet-alisverisi-nasil-yapilir"
+                  >Güvenli bilet alışverişi nasıl yapılır?</a
+                >
+              </li>
+              <li>
+                <a href="#bilet-fiyati-nasil-olusur"
+                  >Bilet fiyatı nasıl oluşur?</a
+                >
+              </li>
+              <li>
+                <a href="#iptal-erteleme-ve-iade">İptal, erteleme ve iade</a>
+              </li>
+              <li>
+                <a href="#karekodlu-bilet-nasil-calisir"
+                  >Karekodlu bilet nasıl çalışır?</a
+                >
+              </li>
+              <li>
+                <a href="#online-bilet-mi-gise-mi">Online bilet mi, gişe mi?</a>
+              </li>
+              <li>
+                <a href="#yogun-satis-gunlerinde-bilet-almak"
+                  >Yoğun satış günlerinde bilet almak</a
+                >
+              </li>
+              <li>
+                <a href="#bilet-alirken-sik-yapilan-hatalar"
+                  >Bilet alırken sık yapılan hatalar</a
+                >
+              </li>
+              <li>
+                <a href="#bir-sorun-yasarsaniz-ne-yapmalisiniz"
+                  >Bir sorun yaşarsanız ne yapmalısınız?</a
+                >
+              </li>
+              <li>
+                <a href="#organizatorler-sistem-secerken-nelere-bakmali"
+                  >Organizatörler sistem seçerken nelere bakmalı?</a
+                >
+              </li>
+              <li>
+                <a href="#grup-halinde-bilet-almak">Grup hâlinde bilet almak</a>
+              </li>
+              <li>
+                <a href="#erisilebilir-biletleme">Erişilebilir biletleme</a>
+              </li>
+              <li>
+                <a href="#online-biletlemenin-gelecegi"
+                  >Online biletlemenin geleceği</a
+                >
+              </li>
+              <li><a href="#sonuc">Sonuç</a></li>
+            </ul>
+          </details>
+          <h2 id="online-biletleme-sistemi-nedir">
+            Online biletleme sistemi nedir?
+          </h2>
+          <p>
+            Online biletleme sistemi, etkinlik biletlerinin internet üzerinden
+            listelenmesini, satılmasını, iletilmesini ve kapıda doğrulanmasını
+            sağlayan yazılımdır. İzleyicinin gördüğü sayfa sistemin yalnızca ön
+            yüzüdür. Arka planda koltuk stoku, ödeme, raporlama ve giriş
+            kontrolü birlikte çalışır.
+          </p>
+          <h3>Gişeden ekrana geçiş</h3>
+          <p>
+            Eskiden bilet almak için gişeye gitmek ya da telefonla yer ayırtmak
+            gerekirdi. Hangi koltukların boş olduğunu yalnızca görevli bilirdi.
+            Bugün aynı bilgi herkesin ekranında ve anlık olarak güncelleniyor.
+            Basılı biletin yerini de büyük ölçüde karekodlu dijital bilet aldı.
+          </p>
+          <h3>Sistemin temel parçaları</h3>
+          <ul>
+            <li>
+              <strong>Etkinlik sayfası:</strong> Tarih, mekân, fiyat ve açıklama
+              bilgilerini sunar.
+            </li>
+            <li>
+              <strong>Koltuk veya kategori seçimi:</strong> Boş yerleri gösterir
+              ve seçimi kısa süreliğine ayırır.
+            </li>
+            <li>
+              <strong>Ödeme altyapısı:</strong> Kart bilgilerini güvenli biçimde
+              işler.
+            </li>
+            <li>
+              <strong>Dijital bilet:</strong> E-posta, uygulama veya cüzdan
+              üzerinden iletilir.
+            </li>
+            <li>
+              <strong>Kapı kontrolü:</strong> Karekodu okur ve biletin daha önce
+              kullanılıp kullanılmadığını denetler.
+            </li>
+          </ul>
+          <h2 id="online-bilet-satin-alma-sureci">
+            Online bilet satın alma süreci
+          </h2>
+          <h3>1. Etkinliği bulmak</h3>
+          <p>
+            İyi bir biletleme sitesi, etkinlikleri türe, şehre ve tarihe göre
+            ayırmanıza olanak tanır. Filtreleri kullanmak yüzlerce kayıt
+            arasında kaybolmanızı önler. Henüz karar vermediğiniz etkinlikleri
+            favorilere eklemek, daha sonra karşılaştırmanızı kolaylaştırır.
+          </p>
+          <h3>2. Bilgileri kontrol etmek</h3>
+          <p>
+            Ödemeye geçmeden önce tarih, saat, şehir ve mekânı yeniden okuyun.
+            Aynı sanatçının farklı şehirlerdeki konserleri kolayca
+            karıştırılabilir. Yaş sınırı, kapı açılış saati, oturma düzeni ve
+            kamera kuralları gibi ayrıntılar da bu sayfada yer alır.
+          </p>
+          <h3>3. Koltuk ya da kategori seçmek</h3>
+          <p>
+            Numaralı salonlarda salon planını büyütüp sahnenin yönünü kontrol
+            edin. "Kısıtlı görüş" uyarısı varsa nedenini öğrenin. Ayakta
+            düzenlerde sahne önü ve genel alan ayrımına bakın. Koltuk seçtikten
+            sonra sistem yeri sizin için genellikle birkaç dakika tutar. Süre
+            dolarsa yer yeniden satışa açılır.
+          </p>
+          <h3>4. Ödeme</h3>
+          <p>
+            Toplam tutarı onaylamadan önce hizmet ve işlem bedellerini
+            inceleyin. Bankanızın doğrulama ekranı açıldığında mesajdaki tutarın
+            ve kurum adının doğru olduğunu kontrol edin. Doğrulama kodunuzu hiç
+            kimseyle paylaşmayın.
+          </p>
+          <h3>5. Bileti saklamak</h3>
+          <p>
+            Biletinizi telefonunuza kaydedin. Mekânda internet bağlantısı zayıf
+            olabilir, bu yüzden çevrim dışı da açılabildiğinden emin olun.
+            Karekodu sosyal medyada paylaşmayın. Fotoğrafı gören biri bileti
+            sizden önce kullanabilir.
+          </p>
+          <h2 id="online-biletlemenin-avantajlari">
+            Online biletlemenin avantajları
+          </h2>
+          <h3>İzleyiciler için</h3>
+          <ul>
+            <li>Günün her saatinde satın alma olanağı</li>
+            <li>Koltukları ve fiyatları yan yana karşılaştırma</li>
+            <li>Kaybolma ve yırtılma riski olmayan dijital bilet</li>
+            <li>Tarih veya mekân değişikliklerinde hızlı bilgilendirme</li>
+            <li>Gişe sırası beklemeden giriş</li>
+          </ul>
+          <h3>Organizatörler için</h3>
+          <p>
+            Organizatör satışları anlık olarak görür. Hangi kategorinin hızlı
+            tükendiğini, hangi duyurunun ilgi çektiğini anlayabilir. Bu bilgiler
+            personel sayısından ek seans kararına kadar birçok konuda yol
+            gösterir. Kapıda okutulan biletler, gerçek katılım sayısını da
+            ortaya koyar.
+          </p>
+          <p>
+            Etkinliğin bütün planlama adımlarını merak ediyorsanız
+            <a href="blog-kultur-sanat-organizasyonlari.html"
+              >kültür-sanat organizasyonları yazımızı</a
+            >
+            okuyabilirsiniz.
+          </p>
+          <h2 id="guvenli-bilet-alisverisi-nasil-yapilir">
+            Güvenli bilet alışverişi nasıl yapılır?
+          </h2>
+          <p>
+            Popüler etkinlikler dolandırıcıların da ilgisini çeker. Birkaç basit
+            alışkanlık riskin büyük bölümünü ortadan kaldırır.
+          </p>
+          <h3>Doğru sitede olduğunuzdan emin olun</h3>
+          <p>
+            Adres çubuğunu dikkatle okuyun. Sahte siteler genellikle tanınan bir
+            adın bir harfini değiştirir. Bağlantının "https" ile başlaması
+            gerekir, ancak bu tek başına sitenin güvenilir olduğunu kanıtlamaz.
+            En sağlam yol, satış bağlantısına sanatçının ya da mekânın resmi
+            sayfasından gitmektir.
+          </p>
+          <h3>Şüpheli işaretleri tanıyın</h3>
+          <ul>
+            <li>Tükenmiş bir etkinlik için olağan dışı ucuz bilet</li>
+            <li>Yalnızca kişisel hesaba havale isteyen satıcı</li>
+            <li>Sizi hızlı karar vermeye zorlayan mesajlar</li>
+            <li>
+              Şirket bilgisi, iletişim adresi ve iade koşulu bulunmayan site
+            </li>
+            <li>Bilet yerine yalnızca ekran görüntüsü gönderilmesi</li>
+          </ul>
+          <p>
+            Böyle bir durumla karşılaşırsanız ödeme yapmayın. Ödeme yaptıysanız
+            hemen bankanızı arayın ve yazışmaları saklayın.
+          </p>
+          <h3>Kişisel verilerinizi koruyun</h3>
+          <p>
+            Bilet almak için adınız, e-posta adresiniz ve ödeme bilgileriniz
+            çoğunlukla yeterlidir. Etkinlikle ilgisi olmayan bilgiler
+            isteniyorsa nedenini sorgulayın. Güçlü ve başka sitelerde
+            kullanmadığınız bir parola seçin. Ortak bilgisayarlarda kart
+            bilgilerinizi kaydetmeyin. Haklarınızı öğrenmek için
+            <a href="kvkk.html">KVKK sayfamızı</a> inceleyebilirsiniz.
+          </p>
+          <h2 id="bilet-fiyati-nasil-olusur">Bilet fiyatı nasıl oluşur?</h2>
+          <p>
+            Bilet fiyatı yalnızca sanatçının ücretini karşılamaz. Mekân, teknik
+            ekip, güvenlik, tanıtım, telif ve vergiler de fiyatın içindedir.
+            Koltuğun konumu, satın alma tarihi ve etkinliğin günü fiyatı
+            değiştirebilir.
+          </p>
+          <h3>Hizmet bedeli</h3>
+          <p>
+            Biletleme şirketleri altyapı, ödeme ve destek hizmetleri için ek
+            bedel alabilir. Bu bedelin ödeme sayfasının sonunda değil, en baştan
+            görünmesi iyi bir uygulamadır. İki site arasında karşılaştırma
+            yaparken bilet fiyatına değil, ödenecek toplam tutara bakın.
+          </p>
+          <h3>Erken alım ve dönemsel fiyatlar</h3>
+          <p>
+            Satış dönemlere ayrılabilir. İlk dönemde sınırlı sayıda uygun
+            fiyatlı bilet sunulur, sonraki dönemlerde fiyat yükselir. Planınız
+            kesinse erken almak kazançlıdır. Kesin değilse önce iade ve devir
+            koşullarını okuyun.
+          </p>
+          <h2 id="iptal-erteleme-ve-iade">İptal, erteleme ve iade</h2>
+          <p>
+            Etkinlik iptal edildiğinde ya da ertelendiğinde ne olacağı satış
+            koşullarında yazar. Satın almadan önce bu bölümü okumak birkaç
+            dakikanızı alır ve ileride yaşanabilecek anlaşmazlığı önler.
+          </p>
+          <h3>Etkinlik ertelenirse</h3>
+          <p>
+            Biletler genellikle yeni tarih için geçerli kalır. Yeni tarih size
+            uymuyorsa iade için belirlenen süreyi kaçırmayın. Bilgilendirme
+            e-postaları bazen istenmeyen klasörüne düşer, bu klasörü de kontrol
+            edin.
+          </p>
+          <h3>Siz gidemezseniz</h3>
+          <p>
+            Kişisel nedenlerle iade her etkinlikte mümkün olmayabilir. Bazı
+            sistemler bileti başka bir kişiye resmi olarak devretmenize izin
+            verir. Devir özelliği varsa bunu kullanın. Biletin fotoğrafını
+            göndermek hem sizin hem alan kişi için risklidir.
+          </p>
+          <h2 id="karekodlu-bilet-nasil-calisir">
+            Karekodlu bilet nasıl çalışır?
+          </h2>
+          <p>
+            Her bilet için benzersiz bir kod üretilir ve bu kod karekoda
+            dönüştürülür. Kapıdaki görevli kodu okuttuğunda sistem üç şeyi
+            denetler: Bilet gerçek mi, bu etkinliğe mi ait, daha önce
+            kullanılmış mı? Yanıtlar uygunsa giriş onaylanır ve kod kullanılmış
+            olarak işaretlenir.
+          </p>
+          <p>
+            Girişi hızlandırmak için sıraya girmeden önce biletinizi açın, ekran
+            parlaklığını artırın ve ekranınızın temiz olduğundan emin olun.
+            Birden fazla biletiniz varsa hepsini aynı anda gösterebilecek
+            şekilde hazırlayın.
+          </p>
+          <h2 id="online-bilet-mi-gise-mi">Online bilet mi, gişe mi?</h2>
+          <p>
+            İki yöntemin de güçlü yanları vardır. Hangisinin uygun olduğu
+            etkinliğe ve alışkanlıklarınıza göre değişir.
+          </p>
+          <h3>Online biletin öne çıktığı durumlar</h3>
+          <p>
+            Hızlı tükenen konserlerde, başka bir şehirdeki etkinliklerde ve
+            belirli bir koltuk istediğinizde online bilet açık ara daha
+            pratiktir. Satın alma kaydı e-postanızda durur, bileti kaybetseniz
+            bile yeniden açabilirsiniz. Birkaç etkinliği aynı ekranda
+            karşılaştırmak da karar vermeyi kolaylaştırır.
+          </p>
+          <h3>Gişenin hâlâ işe yaradığı durumlar</h3>
+          <p>
+            İnternetten alışverişe alışık olmayanlar, nakit ödemek isteyenler ve
+            özel bir düzenlemeye ihtiyaç duyanlar için gişe değerini korur. Bazı
+            mekânlar etkinlik günü boş kalan yerleri gişede satışa çıkarır.
+            Gitmeden önce gişenin açık olduğu saatleri telefonla ya da mekânın
+            sitesinden öğrenin.
+          </p>
+          <h2 id="yogun-satis-gunlerinde-bilet-almak">
+            Yoğun satış günlerinde bilet almak
+          </h2>
+          <p>
+            Çok beklenen bir etkinlik satışa çıktığında binlerce kişi aynı anda
+            siteye girer. Hazırlıklı olmak şansınızı artırır.
+          </p>
+          <h3>Satıştan önce</h3>
+          <ul>
+            <li>
+              Satışın hangi sitede ve tam olarak saat kaçta başlayacağını
+              öğrenin.
+            </li>
+            <li>
+              Üyelik gerekiyorsa hesabınızı bir gün önceden açın ve giriş
+              yapmayı deneyin.
+            </li>
+            <li>
+              Kartınızın internet alışverişine açık ve limitinin yeterli
+              olduğunu kontrol edin.
+            </li>
+            <li>
+              İkinci ve üçüncü tercih edeceğiniz kategoriyi baştan belirleyin.
+            </li>
+            <li>Arkadaş grubunuzda bileti kimin alacağına karar verin.</li>
+          </ul>
+          <h3>Satış sırasında</h3>
+          <p>
+            Bekleme sırasına alındıysanız sayfayı yenilemeyin, çünkü sıranızı
+            kaybedebilirsiniz. Aynı hesabı birden fazla sekmede açmak da işlemin
+            yarıda kalmasına neden olabilir. Seçtiğiniz koltuk dolmuşsa aynı
+            yerde ısrar etmek yerine hemen yedek tercihinize geçin.
+          </p>
+          <p>
+            Ödeme ekranı hata verirse yeniden denemeden önce e-postanızı ve
+            banka hareketlerinizi kontrol edin. Böylece aynı bileti iki kez
+            almamış olursunuz. Bilet bulamadıysanız karaborsaya yönelmeyin. Ek
+            seans açılabilir ya da ayrılan biletlerin bir bölümü sonradan
+            yeniden satışa çıkabilir.
+          </p>
+          <h2 id="bilet-alirken-sik-yapilan-hatalar">
+            Bilet alırken sık yapılan hatalar
+          </h2>
+          <ul>
+            <li>
+              <strong>Tarihi yanlış okumak:</strong> Gece yarısından sonra
+              başlayan etkinliklerde takvim gününe özellikle dikkat edin.
+            </li>
+            <li>
+              <strong>Yanlış e-posta yazmak:</strong> Tek bir harf hatası
+              biletin size ulaşmasını engeller.
+            </li>
+            <li>
+              <strong>Bilet türünü karıştırmak:</strong> Öğrenci bileti
+              aldıysanız kapıda geçerli bir belge istenebilir.
+            </li>
+            <li>
+              <strong>Onay mesajını beklememek:</strong> Ödeme sonrası onay
+              ekranı gelmeden sayfayı kapatmayın.
+            </li>
+            <li>
+              <strong>Koşulları okumadan onaylamak:</strong> İade, devir ve yaş
+              sınırı bilgileri çoğunlukla bu metinde yer alır.
+            </li>
+          </ul>
+          <h2 id="bir-sorun-yasarsaniz-ne-yapmalisiniz">
+            Bir sorun yaşarsanız ne yapmalısınız?
+          </h2>
+          <p>
+            Bilet gelmediyse önce istenmeyen e-posta klasörüne ve sitedeki
+            hesabınıza bakın. Ardından sipariş numaranızla müşteri desteğine
+            yazın. Sorunu kısa ve net anlatın, ödeme tarihini ve tutarını
+            ekleyin. Yazılı iletişim kurmak, konuşulanların kaydının kalmasını
+            sağlar.
+          </p>
+          <p>
+            Etkinlik günü kapıda sorun çıkarsa sakin kalın ve sipariş onayınızı
+            gösterin. Görevliler çoğu durumda ad ya da sipariş numarasıyla
+            kaydınızı bulabilir. Çözüm bulunamazsa durumu belgeleyip satın
+            aldığınız kuruma ve gerekirse tüketici başvuru yollarına
+            iletebilirsiniz.
+          </p>
+          <h2 id="organizatorler-sistem-secerken-nelere-bakmali">
+            Organizatörler sistem seçerken nelere bakmalı?
+          </h2>
+          <p>
+            Doğru sistem, etkinliğin büyüklüğüne göre değişir. Elli kişilik bir
+            atölye ile beş bin kişilik bir konserin ihtiyaçları aynı değildir.
+          </p>
+          <h3>Değerlendirme ölçütleri</h3>
+          <ol>
+            <li>
+              <strong>Hız:</strong> Yoğun satış anlarında sayfa açılmaya devam
+              ediyor mu?
+            </li>
+            <li>
+              <strong>Mobil kullanım:</strong> Satın alma telefonda kolayca
+              tamamlanabiliyor mu?
+            </li>
+            <li>
+              <strong>Maliyet:</strong> Komisyon ve sabit ücretler açıkça
+              belirtilmiş mi?
+            </li>
+            <li>
+              <strong>Ödeme takvimi:</strong> Satış geliri organizatöre ne zaman
+              aktarılıyor?
+            </li>
+            <li>
+              <strong>Giriş kontrolü:</strong> İnternet kesilirse bilet okuma
+              devam edebiliyor mu?
+            </li>
+            <li>
+              <strong>Veri güvenliği:</strong> Müşteri bilgileri yasalara uygun
+              biçimde saklanıyor mu?
+            </li>
+            <li>
+              <strong>Destek:</strong> Etkinlik günü ulaşılabilecek bir ekip var
+              mı?
+            </li>
+          </ol>
+          <h3>Kullanıcı deneyiminin önemi</h3>
+          <p>
+            Her ek adım, satın almayı yarıda bırakan kişi sayısını artırır.
+            Üyelik zorunluluğu, uzun formlar ve belirsiz hata mesajları en sık
+            karşılaşılan engellerdir. Sade bir sayfa, net bir düğme ve anlaşılır
+            bir özet çoğu zaman pahalı tasarımlardan daha iyi sonuç verir.
+          </p>
+          <p>
+            Sayfa hızının etkisi de büyüktür. Optimize edilmiş görseller ve
+            gereksiz koddan arındırılmış sayfalar, yavaş bağlantılarda bile
+            rahatça açılır. Arama motorları da hızlı ve düzenli sayfaları daha
+            kolay tarar.
+          </p>
+          <h2 id="grup-halinde-bilet-almak">Grup hâlinde bilet almak</h2>
+          <p>
+            Kalabalık bir grupla yan yana oturmak istiyorsanız biletleri tek
+            işlemde almak en güvenli yoldur. Sistemler çoğunlukla tek seferde
+            alınabilecek bilet sayısını sınırlar. Grubunuz bu sayıyı aşıyorsa
+            organizatörden grup satışı için bilgi isteyin.
+          </p>
+          <p>
+            Ödemeyi yapacak kişiyi ve paranın nasıl toplanacağını önceden
+            konuşun. Biletleri aldıktan sonra her birini kullanacak kişiye resmi
+            yoldan iletin. Böylece grubun kapıda birbirini beklemesi gerekmez,
+            geç kalan arkadaşınız da kendi biletiyle girebilir.
+          </p>
+          <h2 id="erisilebilir-biletleme">Erişilebilir biletleme</h2>
+          <p>
+            Biletleme sayfası herkes tarafından kullanılabilmelidir. Yeterli
+            renk karşıtlığı, klavyeyle gezilebilen menüler, ekran okuyucuların
+            anlayacağı etiketler ve okunaklı yazı boyutları temel
+            gereksinimlerdir. Salon planı yalnızca renklerle değil, metinle de
+            anlatılmalıdır.
+          </p>
+          <p>
+            Tekerlekli sandalye alanı ve refakatçi bileti gibi seçeneklerin
+            çevrim içi olarak alınabilmesi, izleyiciyi telefonla ayrıca bilgi
+            istemek zorunda bırakmaz.
+          </p>
+          <h2 id="online-biletlemenin-gelecegi">
+            Online biletlemenin geleceği
+          </h2>
+          <p>
+            Telefon cüzdanına eklenen biletler, kodu belirli aralıklarla
+            yenilenen güvenli karekodlar ve kişisel ilgi alanına göre öneriler
+            giderek yaygınlaşıyor. Resmi devir ve yeniden satış araçları
+            karaborsayla mücadelede önemli bir rol oynuyor.
+          </p>
+          <p>
+            Teknoloji değişse de iyi bir biletleme sisteminin ölçütü aynı
+            kalacak: doğru bilgi, açık fiyat, güvenli ödeme ve sorunsuz giriş.
+            Aracın görevi, izleyiciyi mümkün olan en kısa yoldan etkinliğe
+            ulaştırmaktır.
+          </p>
+          <h2 id="sonuc">Sonuç</h2>
+          <p>
+            Online biletleme sistemleri doğru kullanıldığında zaman kazandırır
+            ve etkinliğe giden yolu kısaltır. Resmi satış kanalını kullanın,
+            toplam tutarı ve iade koşullarını okuyun, karekodunuzu kimseyle
+            paylaşmayın. Hazırsanız
+            <a href="etkinlikler.html">yaklaşan etkinlikleri</a> inceleyip
+            biletinizi birkaç adımda alabilirsiniz.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="alt">
+      <div class="sar">
+        <nav aria-label="Alt menü">
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li>
+              <a href="etkinlikler.html">Etkinlikler</a>
+              <ul>
+                <li><a href="etkinlikler.html?tur=konser">Konserler</a></li>
+                <li><a href="etkinlikler.html?tur=seminer">Seminerler</a></li>
+                <li><a href="etkinlikler.html?tur=festival">Festivaller</a></li>
+                <li><a href="etkinlikler.html?tur=tiyatro">Tiyatro</a></li>
+              </ul>
+            </li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li>
+            <li><a href="kvkk.html">KVKK</a></li>
+          </ul>
+        </nav>
+        <p>© 2026 EventHub. Tüm hakları saklıdır.</p>
+        <p>
+          Yasal uyarı: Etkinlik tarihi, saati, mekânı ve fiyatı değişebilir. Bu
+          sitedeki metin ve görseller izinsiz kopyalanamaz, çoğaltılamaz ve
+          yayımlanamaz.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
