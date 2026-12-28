@@ -36,7 +36,7 @@ const ETKINLIKLER = [
     sehir: "Ankara",
     fiyat: 200,
     sanatci: "Kuzey Tasarım Atölyesi",
-    ozet: "Tasarım ekipleri için uygulamalı bir öğleden sonra.",
+    ozet: "Tasarımcılar için bol örnekli, uygulamalı bir seminer.",
     aciklama:
       "Yapay zekâ araçlarının tasarım sürecinde nerede işe yaradığını, nerede yetersiz kaldığını örnek projeler üzerinden konuşuyoruz. Son bir saat soru ve cevaplara ayrıldı. Ön bilgi gerekmiyor.",
     yorum: {
@@ -95,7 +95,7 @@ const ETKINLIKLER = [
     sehir: "İzmir",
     fiyat: 150,
     sanatci: "Rıhtım Yayın Kolektifi",
-    ozet: "Fikirden baskıya kendi dergini çıkarmanın adımları.",
+    ozet: "Kendi derginizi çıkarmak için bilmeniz gereken her şey.",
     aciklama:
       "Bütçe, tasarım, baskı ve dağıtım başlıklarını küçük bir derginin gerçek süreci üzerinden inceliyoruz. Katılımcılar kendi yayınları için bir sayfalık plan hazırlayarak ayrılıyor.",
     yorum: {
