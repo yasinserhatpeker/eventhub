@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Etkinlik Detayı ve Bilet | EventHub</title>
+    <meta
+      name="description"
+      content="Etkinliğin tarihini, mekânını, fiyatını ve yorumlarını inceleyin, biletinizi alın."
+    />
+    <link
+      rel="canonical"
+      href="https://yasinserhatpeker.github.io/eventhub/etkinlik-detay.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EventHub" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Etkinlik Detayı ve Bilet | EventHub" />
+    <meta
+      property="og:description"
+      content="Etkinliğin tarihini, mekânını, fiyatını ve yorumlarını inceleyin, biletinizi alın."
+    />
+    <meta
+      property="og:url"
+      content="https://yasinserhatpeker.github.io/eventhub/etkinlik-detay.html"
+    />
+    <meta
+      property="og:image"
+      content="https://yasinserhatpeker.github.io/eventhub/img/paylasim.jpg"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c03a1c'/%3E%3Cpath d='M10 8h12v4h-8v2h7v4h-7v2h8v4H10z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Ana Sayfa",
+            "item": "https://yasinserhatpeker.github.io/eventhub/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Etkinlikler",
+            "item": "https://yasinserhatpeker.github.io/eventhub/etkinlikler.html"
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --ink: #12302b;
+        --red: #c03a1c;
+        --yel: #f4c542;
+        --tint: #eaf1ee;
+        --line: #bccbc6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          1.0625rem/1.6 "Avenir Next",
+          Avenir,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.12;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 4.2rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      .sar {
+        width: min(1160px, 92vw);
+        margin-inline: auto;
+      }
+      .atla {
+        position: absolute;
+        left: -999px;
+      }
+      .atla:focus {
+        left: 1rem;
+        top: 1rem;
+        background: #fff;
+        padding: 0.6rem 1rem;
+        z-index: 9;
+      }
+      .ust {
+        border-bottom: 2px solid var(--ink);
+      }
+      .ust .sar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 68px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 800;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .ust ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .ust nav > ul {
+        display: flex;
+        gap: 1.8rem;
+      }
+      .ust li {
+        position: relative;
+      }
+      .ust nav a {
+        display: block;
+        padding: 0.65rem 0;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .ust nav a:hover,
+      .ust [aria-current] {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+      }
+      .menu-ac {
+        display: none;
+        font: inherit;
+        font-weight: 700;
+        color: inherit;
+        background: none;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        padding: 0.4rem 0.9rem;
+      }
+      .btn {
+        display: inline-block;
+        font: inherit;
+        font-weight: 700;
+        color: #fff;
+        background: var(--red);
+        border: 0;
+        border-radius: 6px;
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--ink);
+      }
+      .alt {
+        background: var(--ink);
+        color: #fff;
+        margin-top: 5rem;
+        padding: 3rem 0 2rem;
+        font-size: 1rem;
+      }
+      .alt ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .alt nav > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 2.6rem;
+      }
+      .alt a {
+        display: inline-block;
+        padding: 0.3rem 0;
+        text-decoration: none;
+      }
+      .alt a:hover {
+        text-decoration: underline;
+      }
+      .alt li li a {
+        color: #c9dad5;
+      }
+      .alt p {
+        max-width: 75ch;
+        margin: 1rem 0 0;
+        color: #c9dad5;
+      }
+      .alt nav {
+        padding-bottom: 1.6rem;
+        border-bottom: 1px solid #47645e;
+      }
+      @media (min-width: 761px) {
+        .ust li ul {
+          position: absolute;
+          left: -1rem;
+          top: 100%;
+          z-index: 5;
+          min-width: 11rem;
+          padding: 0.4rem 1rem;
+          background: #fff;
+          border: 2px solid var(--ink);
+          border-radius: 6px;
+          visibility: hidden;
+          opacity: 0;
+        }
+        .ust li:hover ul,
+        .ust li:focus-within ul {
+          visibility: visible;
+          opacity: 1;
+        }
+      }
+      @media (max-width: 760px) {
+        .menu-ac {
+          display: block;
+        }
+        .ust nav {
+          display: none;
+          width: 100%;
+          padding-bottom: 1rem;
+        }
+        .ust nav.acik {
+          display: block;
+        }
+        .ust nav > ul {
+          display: block;
+        }
+        .ust li ul {
+          padding-left: 1.2rem;
+        }
+      }
+      .favori {
+        position: absolute;
+        z-index: 1;
+        top: 0.8rem;
+        right: 0.8rem;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: #fff;
+        cursor: pointer;
+        padding: 0;
+      }
+      .favori path {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 2;
+      }
+      .favori[aria-pressed="true"] path {
+        fill: var(--red);
+        stroke: var(--red);
+      }
+      .yol {
+        padding: 1.4rem 0;
+        font-size: 1rem;
+      }
+      .detay {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 2.5rem 3.5rem;
+        align-items: start;
+      }
+      .afis {
+        position: relative;
+      }
+      .afis img {
+        width: 100%;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+      }
+      .detay h1 {
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        margin-top: 1.8rem;
+      }
+      .detay h2 {
+        font-size: 1.5rem;
+        margin-top: 2.4rem;
+      }
+      .detay p {
+        max-width: 65ch;
+      }
+      blockquote {
+        margin: 1rem 0 0;
+        padding: 1.2rem 1.4rem;
+        background: var(--tint);
+        border-radius: 10px;
+      }
+      blockquote p {
+        margin: 0 0 0.5rem;
+      }
+      .bilet {
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .bilet dl {
+        margin: 0;
+        padding: 1.5rem;
+        background: var(--yel);
+      }
+      .bilet dt {
+        font-size: 1rem;
+      }
+      .bilet dd {
+        margin: 0 0 0.9rem;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .bilet dd:last-child {
+        margin: 0;
+      }
+      .bilet form {
+        padding: 1.5rem;
+        border-top: 2px dashed var(--ink);
+      }
+      .bilet label {
+        font-weight: 600;
+      }
+      .bilet select {
+        font: inherit;
+        color: inherit;
+        background: #fff;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        padding: 0.4rem 0.7rem;
+        margin-left: 0.6rem;
+      }
+      .bilet output {
+        display: block;
+        font-size: 1.7rem;
+        font-weight: 800;
+        margin: 1rem 0;
+      }
+      .bilet .btn {
+        width: 100%;
+      }
+      .bilet [role="status"] {
+        margin: 1rem 0 0;
+      }
+      .bilet [role="status"]:empty {
+        margin: 0;
+      }
+      @media (max-width: 860px) {
+        .detay {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <header class="ust">
+      <div class="sar">
+        <a class="logo" href="index.html">EventHub</a>
+        <button
+          class="menu-ac"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          onclick="
+            this.setAttribute(
+              'aria-expanded',
+              document.getElementById('menu').classList.toggle('acik'),
+            )
+          "
+        >
+          Menü
+        </button>
+        <nav id="menu" aria-label="Ana menü">
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li>
+              <a href="etkinlikler.html">Etkinlikler</a>
+              <ul>
+                <li><a href="etkinlikler.html?tur=konser">Konserler</a></li>
+                <li><a href="etkinlikler.html?tur=seminer">Seminerler</a></li>
+                <li><a href="etkinlikler.html?tur=festival">Festivaller</a></li>
+                <li><a href="etkinlikler.html?tur=tiyatro">Tiyatro</a></li>
+              </ul>
+            </li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <div class="sar" id="detay"></div>
+      <script src="etkinlikler.js"></script>
+      <script>
+        // Adresteki id'ye göre etkinliği bul: etkinlik-detay.html?id=bekleme-odasi
+        const e = ETKINLIKLER.find(
+          (x) => x.id === new URLSearchParams(location.search).get("id"),
+        );
+        const alan = document.getElementById("detay");
+        const para = (n) => n.toLocaleString("tr-TR") + " TL";
+
+        if (!e) {
+          alan.innerHTML = `<h1 style="padding-top:3rem">Etkinlik bulunamadı</h1><p>Bağlantı hatalı olabilir veya etkinlik kaldırılmış olabilir.</p><a class="btn" href="etkinlikler.html">Tüm etkinliklere bak</a>`;
+        } else {
+          const gun = (t) =>
+            tarihYaz(t, { day: "numeric", month: "long", year: "numeric" });
+          const saat = tarihYaz(e.tarih, {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          const tarih =
+            gun(e.tarih) === gun(e.bitis)
+              ? gun(e.tarih)
+              : gun(e.tarih) + " – " + gun(e.bitis);
+
+          alan.innerHTML = `
+          <nav class="yol" aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a> / <a href="etkinlikler.html">Etkinlikler</a> / ${e.ad}</nav>
+          <div class="detay">
+            <article>
+              <div class="afis">
+                <img src="img/${e.id}.webp" srcset="img/${e.id}-480.webp 480w, img/${e.id}.webp 960w" sizes="(max-width: 860px) 92vw, 660px" width="960" height="600" alt="${e.ad} afişi" fetchpriority="high">
+                ${favoriButonu(e)}
+              </div>
+              <h1>${e.ad}</h1>
+              <p>${e.ozet}</p>
+              <h2>Etkinlik hakkında</h2>
+              <p>${e.aciklama}</p>
+              <h2>Yorumlar</h2>
+              <blockquote><p>${e.yorum.metin}</p>${e.yorum.yazan}, 5 üzerinden ${e.yorum.puan}</blockquote>
+            </article>
+            <aside class="bilet" aria-label="Bilet">
+              <dl>
+                <dt>Tarih</dt><dd>${tarih}</dd>
+                <dt>Başlangıç</dt><dd>${saat}</dd>
+                <dt>Mekân</dt><dd>${e.mekan}, ${e.sehir}</dd>
+                <dt>Tür</dt><dd>${TURLER[e.tur]}</dd>
+                <dt>Bilet fiyatı</dt><dd>${para(e.fiyat)}</dd>
+              </dl>
+              ${
+                new Date(e.bitis) < new Date()
+                  ? "<form>Bu etkinlik sona erdi.</form>"
+                  : `<form id="bilet">
+                <label for="adet">Adet</label>
+                <select id="adet"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+                <output for="adet">${para(e.fiyat)}</output>
+                <button class="btn">Bilet al</button>
+                <p role="status"></p>
+              </form>`
+              }
+            </aside>
+          </div>`;
+
+          const form = document.getElementById("bilet");
+          if (form) {
+            const adet = document.getElementById("adet");
+            const durum = form.querySelector("[role=status]");
+            adet.addEventListener("change", () => {
+              form.querySelector("output").textContent = para(
+                e.fiyat * adet.value,
+              );
+              durum.textContent = "";
+            });
+            form.addEventListener("submit", (olay) => {
+              olay.preventDefault();
+              durum.textContent = `${e.ad} için ${adet.value} biletiniz ayrıldı.`;
+            });
+          }
+
+          // SEO etiketlerini etkinliğe göre güncelle
+          const kok = "https://yasinserhatpeker.github.io/eventhub/";
+          const adres = kok + "etkinlik-detay.html?id=" + e.id;
+          const gorsel = kok + "img/" + e.id + ".webp";
+          const baslik = `${e.ad} Biletleri, ${e.sehir} | EventHub`;
+          const aciklama = `${e.ozet} ${tarih}, ${e.mekan}, ${e.sehir}. Biletler ${para(e.fiyat)}.`;
+          const yaz = (secici, ozellik, deger) =>
+            document.querySelector(secici).setAttribute(ozellik, deger);
+          document.title = baslik;
+          yaz("meta[name=description]", "content", aciklama);
+          yaz("link[rel=canonical]", "href", adres);
+          yaz("meta[property='og:title']", "content", baslik);
+          yaz("meta[property='og:description']", "content", aciklama);
+          yaz("meta[property='og:url']", "content", adres);
+          yaz("meta[property='og:image']", "content", gorsel);
+
+          document.querySelector(
+            "script[type='application/ld+json']",
+          ).textContent = JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "Event",
+              name: e.ad,
+              description: e.aciklama,
+              image: gorsel,
+              url: adres,
+              startDate: e.tarih,
+              endDate: e.bitis,
+              eventStatus: "https://schema.org/EventScheduled",
+              eventAttendanceMode:
+                "https://schema.org/OfflineEventAttendanceMode",
+              location: {
+                "@type": "Place",
+                name: e.mekan,
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: e.sehir,
+                  addressCountry: "TR",
+                },
+              },
+              performer: { "@type": "Organization", name: e.sanatci },
+              organizer: {
+                "@type": "Organization",
+                name: "EventHub",
+                url: kok,
+              },
+              offers: {
+                "@type": "Offer",
+                price: e.fiyat,
+                priceCurrency: "TRY",
+                availability: "https://schema.org/InStock",
+                url: adres,
+              },
+              review: {
+                "@type": "Review",
+                author: { "@type": "Person", name: e.yorum.yazan },
+                reviewBody: e.yorum.metin,
+                reviewRating: {
+                  "@type": "Rating",
+                  ratingValue: e.yorum.puan,
+                  bestRating: 5,
+                },
+              },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                ["Ana Sayfa", kok],
+                ["Etkinlikler", kok + "etkinlikler.html"],
+                [e.ad, adres],
+              ].map(([name, item], i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name,
+                item,
+              })),
+            },
+          ]);
+        }
+      </script>
+    </main>
+
+    <footer class="alt">
+      <div class="sar">
+        <nav aria-label="Alt menü">
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li>
+              <a href="etkinlikler.html">Etkinlikler</a>
+              <ul>
+                <li><a href="etkinlikler.html?tur=konser">Konserler</a></li>
+                <li><a href="etkinlikler.html?tur=seminer">Seminerler</a></li>
+                <li><a href="etkinlikler.html?tur=festival">Festivaller</a></li>
+                <li><a href="etkinlikler.html?tur=tiyatro">Tiyatro</a></li>
+              </ul>
+            </li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li>
+            <li><a href="kvkk.html">KVKK</a></li>
+          </ul>
+        </nav>
+        <p>© 2026 EventHub. Tüm hakları saklıdır.</p>
+        <p>
+          Yasal uyarı: Etkinlik tarihi, saati, mekânı ve fiyatı değişebilir. Bu
+          sitedeki metin ve görseller izinsiz kopyalanamaz, çoğaltılamaz ve
+          yayımlanamaz.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
