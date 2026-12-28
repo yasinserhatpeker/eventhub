@@ -1,4 +1,4 @@
-// All events on the site. To add a new event, add a record to EVENTS.
+// Sitedeki tüm etkinlikler. Yeni etkinlik eklemek için EVENTS listesine bir kayıt eklemek yeterlidir.
 const EVENT_TYPES = {
   konser: "Konser",
   seminer: "Seminer",
@@ -161,7 +161,7 @@ const EVENTS = [
   },
 ];
 
-// Events that have not ended yet, soonest first
+// Tarihi geçmemiş etkinlikler, en yakından uzağa
 const UPCOMING_EVENTS = EVENTS.filter(
   (e) => new Date(e.end) >= new Date(),
 ).sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -172,7 +172,7 @@ const formatDate = (date, options) =>
     ...options,
   });
 
-// Favorites are stored in the browser (localStorage)
+// Favoriler tarayıcıda (localStorage) saklanır
 const readFavorites = () =>
   JSON.parse(localStorage.getItem("favorites") || "[]");
 
@@ -196,7 +196,7 @@ document.addEventListener("click", (event) => {
   button.setAttribute("aria-pressed", shouldAdd);
 });
 
-// Card used on the home and events pages. Images on the first screen load eagerly, the rest lazily.
+// Ana sayfa ve etkinlikler sayfasındaki kart. İlk ekranda görünen görseller hemen, diğerleri lazy yüklenir.
 function renderCard(e, eager = false) {
   return `<li class="card">
     <img src="img/${e.id}-480.webp" srcset="img/${e.id}-480.webp 480w, img/${e.id}.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 370px" width="480" height="300" alt="${e.name} afişi" loading="${eager ? "eager" : "lazy"}">

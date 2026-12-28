@@ -461,7 +461,7 @@
             }),
           );
 
-          // Menu links pass the type in the URL: etkinlikler.html?tur=konser
+          // Menüdeki bağlantılar türü adresle gönderir: etkinlikler.html?tur=konser
           const selectedType = new URLSearchParams(location.search).get("tur");
           filterEvents(selectedType in EVENT_TYPES ? selectedType : "");
         </script>
