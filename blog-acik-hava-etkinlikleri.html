@@ -88,7 +88,7 @@
       :root {
         --ink: #12302b;
         --red: #c03a1c;
-        --yel: #f4c542;
+        --yellow: #f4c542;
         --tint: #eaf1ee;
         --line: #bccbc6;
       }
@@ -135,25 +135,25 @@
         outline: 3px solid var(--red);
         outline-offset: 3px;
       }
-      .sar {
+      .container {
         width: min(1160px, 92vw);
         margin-inline: auto;
       }
-      .atla {
+      .skip-link {
         position: absolute;
         left: -999px;
       }
-      .atla:focus {
+      .skip-link:focus {
         left: 1rem;
         top: 1rem;
         background: #fff;
         padding: 0.6rem 1rem;
         z-index: 9;
       }
-      .ust {
+      .site-header {
         border-bottom: 2px solid var(--ink);
       }
-      .ust .sar {
+      .site-header .container {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -166,31 +166,31 @@
         text-decoration: none;
         letter-spacing: -0.02em;
       }
-      .ust ul {
+      .site-header ul {
         list-style: none;
         margin: 0;
         padding: 0;
       }
-      .ust nav > ul {
+      .site-header nav > ul {
         display: flex;
         gap: 1.8rem;
       }
-      .ust li {
+      .site-header li {
         position: relative;
       }
-      .ust nav a {
+      .site-header nav a {
         display: block;
         padding: 0.65rem 0;
         text-decoration: none;
         font-weight: 600;
       }
-      .ust nav a:hover,
-      .ust [aria-current] {
+      .site-header nav a:hover,
+      .site-header [aria-current] {
         text-decoration: underline;
         text-decoration-thickness: 3px;
         text-underline-offset: 6px;
       }
-      .menu-ac {
+      .menu-toggle {
         display: none;
         font: inherit;
         font-weight: 700;
@@ -215,45 +215,45 @@
       .btn:hover {
         background: var(--ink);
       }
-      .alt {
+      .site-footer {
         background: var(--ink);
         color: #fff;
         margin-top: 5rem;
         padding: 3rem 0 2rem;
         font-size: 1rem;
       }
-      .alt ul {
+      .site-footer ul {
         list-style: none;
         margin: 0;
         padding: 0;
       }
-      .alt nav > ul {
+      .site-footer nav > ul {
         display: flex;
         flex-wrap: wrap;
         gap: 0.6rem 2.6rem;
       }
-      .alt a {
+      .site-footer a {
         display: inline-block;
         padding: 0.3rem 0;
         text-decoration: none;
       }
-      .alt a:hover {
+      .site-footer a:hover {
         text-decoration: underline;
       }
-      .alt li li a {
+      .site-footer li li a {
         color: #c9dad5;
       }
-      .alt p {
+      .site-footer p {
         max-width: 75ch;
         margin: 1rem 0 0;
         color: #c9dad5;
       }
-      .alt nav {
+      .site-footer nav {
         padding-bottom: 1.6rem;
         border-bottom: 1px solid #47645e;
       }
       @media (min-width: 761px) {
-        .ust li ul {
+        .site-header li ul {
           position: absolute;
           left: -1rem;
           top: 100%;
@@ -266,92 +266,92 @@
           visibility: hidden;
           opacity: 0;
         }
-        .ust li:hover ul,
-        .ust li:focus-within ul {
+        .site-header li:hover ul,
+        .site-header li:focus-within ul {
           visibility: visible;
           opacity: 1;
         }
       }
       @media (max-width: 760px) {
-        .menu-ac {
+        .menu-toggle {
           display: block;
         }
-        .ust nav {
+        .site-header nav {
           display: none;
           width: 100%;
           padding-bottom: 1rem;
         }
-        .ust nav.acik {
+        .site-header nav.open {
           display: block;
         }
-        .ust nav > ul {
+        .site-header nav > ul {
           display: block;
         }
-        .ust li ul {
+        .site-header li ul {
           padding-left: 1.2rem;
         }
       }
-      .yol {
+      .breadcrumb {
         padding: 1.4rem 0;
         font-size: 1rem;
       }
-      .yazi {
+      .article {
         max-width: 46rem;
       }
-      .yazi h1 {
+      .article h1 {
         font-size: clamp(2.1rem, 5vw, 3.4rem);
       }
-      .yazi h2 {
+      .article h2 {
         margin: 3rem 0 0;
         scroll-margin-top: 1rem;
       }
-      .yazi h3 {
+      .article h3 {
         font-size: 1.25rem;
         margin: 2rem 0 0;
       }
-      .yazi p {
+      .article p {
         margin: 0.8rem 0 0;
       }
-      .yazi ul,
-      .yazi ol {
+      .article ul,
+      .article ol {
         margin: 0.8rem 0 0;
         padding-left: 1.3rem;
       }
-      .yazi li {
+      .article li {
         margin-top: 0.35rem;
       }
-      .yazi img {
+      .article img {
         width: 100%;
         margin-top: 1.5rem;
         border: 2px solid var(--ink);
         border-radius: 10px;
       }
-      .yazi details {
+      .article details {
         margin-top: 1.8rem;
         padding: 1rem 1.3rem;
         background: var(--tint);
         border-radius: 10px;
       }
-      .yazi summary {
+      .article summary {
         cursor: pointer;
         font-weight: 700;
       }
     </style>
   </head>
   <body>
-    <a class="atla" href="#icerik">İçeriğe geç</a>
-    <header class="ust">
-      <div class="sar">
+    <a class="skip-link" href="#content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="container">
         <a class="logo" href="index.html">EventHub</a>
         <button
-          class="menu-ac"
+          class="menu-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="menu"
           onclick="
             this.setAttribute(
               'aria-expanded',
-              document.getElementById('menu').classList.toggle('acik'),
+              document.getElementById('menu').classList.toggle('open'),
             )
           "
         >
@@ -377,15 +377,15 @@
       </div>
     </header>
 
-    <main id="icerik">
-      <div class="sar">
-        <nav class="yol" aria-label="Sayfa yolu">
+    <main id="content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Sayfa yolu">
           <a href="index.html">Ana Sayfa</a> / <a href="blog.html">Blog</a> /
           Açık Hava Etkinlikleri Rehberi
         </nav>
-        <article class="yazi">
+        <article class="article">
           <h1>Açık Hava Etkinlikleri Rehberi</h1>
-          <p class="tarih"><time datetime="2026-12-28">28 Aralık 2026</time></p>
+          <p class="date"><time datetime="2026-12-28">28 Aralık 2026</time></p>
           <img
             src="img/yaz-gecesi-masali.webp"
             srcset="
@@ -827,8 +827,8 @@
       </div>
     </main>
 
-    <footer class="alt">
-      <div class="sar">
+    <footer class="site-footer">
+      <div class="container">
         <nav aria-label="Alt menü">
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
