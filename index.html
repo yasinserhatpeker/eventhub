@@ -84,7 +84,7 @@
       :root {
         --ink: #12302b;
         --red: #c03a1c;
-        --yel: #f4c542;
+        --yellow: #f4c542;
         --tint: #eaf1ee;
         --line: #bccbc6;
       }
@@ -131,25 +131,25 @@
         outline: 3px solid var(--red);
         outline-offset: 3px;
       }
-      .sar {
+      .container {
         width: min(1160px, 92vw);
         margin-inline: auto;
       }
-      .atla {
+      .skip-link {
         position: absolute;
         left: -999px;
       }
-      .atla:focus {
+      .skip-link:focus {
         left: 1rem;
         top: 1rem;
         background: #fff;
         padding: 0.6rem 1rem;
         z-index: 9;
       }
-      .ust {
+      .site-header {
         border-bottom: 2px solid var(--ink);
       }
-      .ust .sar {
+      .site-header .container {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -162,31 +162,31 @@
         text-decoration: none;
         letter-spacing: -0.02em;
       }
-      .ust ul {
+      .site-header ul {
         list-style: none;
         margin: 0;
         padding: 0;
       }
-      .ust nav > ul {
+      .site-header nav > ul {
         display: flex;
         gap: 1.8rem;
       }
-      .ust li {
+      .site-header li {
         position: relative;
       }
-      .ust nav a {
+      .site-header nav a {
         display: block;
         padding: 0.65rem 0;
         text-decoration: none;
         font-weight: 600;
       }
-      .ust nav a:hover,
-      .ust [aria-current] {
+      .site-header nav a:hover,
+      .site-header [aria-current] {
         text-decoration: underline;
         text-decoration-thickness: 3px;
         text-underline-offset: 6px;
       }
-      .menu-ac {
+      .menu-toggle {
         display: none;
         font: inherit;
         font-weight: 700;
@@ -211,45 +211,45 @@
       .btn:hover {
         background: var(--ink);
       }
-      .alt {
+      .site-footer {
         background: var(--ink);
         color: #fff;
         margin-top: 5rem;
         padding: 3rem 0 2rem;
         font-size: 1rem;
       }
-      .alt ul {
+      .site-footer ul {
         list-style: none;
         margin: 0;
         padding: 0;
       }
-      .alt nav > ul {
+      .site-footer nav > ul {
         display: flex;
         flex-wrap: wrap;
         gap: 0.6rem 2.6rem;
       }
-      .alt a {
+      .site-footer a {
         display: inline-block;
         padding: 0.3rem 0;
         text-decoration: none;
       }
-      .alt a:hover {
+      .site-footer a:hover {
         text-decoration: underline;
       }
-      .alt li li a {
+      .site-footer li li a {
         color: #c9dad5;
       }
-      .alt p {
+      .site-footer p {
         max-width: 75ch;
         margin: 1rem 0 0;
         color: #c9dad5;
       }
-      .alt nav {
+      .site-footer nav {
         padding-bottom: 1.6rem;
         border-bottom: 1px solid #47645e;
       }
       @media (min-width: 761px) {
-        .ust li ul {
+        .site-header li ul {
           position: absolute;
           left: -1rem;
           top: 100%;
@@ -262,32 +262,32 @@
           visibility: hidden;
           opacity: 0;
         }
-        .ust li:hover ul,
-        .ust li:focus-within ul {
+        .site-header li:hover ul,
+        .site-header li:focus-within ul {
           visibility: visible;
           opacity: 1;
         }
       }
       @media (max-width: 760px) {
-        .menu-ac {
+        .menu-toggle {
           display: block;
         }
-        .ust nav {
+        .site-header nav {
           display: none;
           width: 100%;
           padding-bottom: 1rem;
         }
-        .ust nav.acik {
+        .site-header nav.open {
           display: block;
         }
-        .ust nav > ul {
+        .site-header nav > ul {
           display: block;
         }
-        .ust li ul {
+        .site-header li ul {
           padding-left: 1.2rem;
         }
       }
-      .kartlar {
+      .cards {
         list-style: none;
         margin: 2rem 0 0;
         padding: 0;
@@ -295,20 +295,20 @@
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
         gap: 1.8rem;
       }
-      .kart {
+      .card {
         position: relative;
         border: 2px solid var(--ink);
         border-radius: 10px;
         overflow: hidden;
         background: #fff;
       }
-      .kart img {
+      .card img {
         width: 100%;
       }
-      .kart-alt {
+      .card-body {
         display: flex;
       }
-      .kart time {
+      .card time {
         flex: 0 0 5rem;
         display: flex;
         flex-direction: column;
@@ -317,31 +317,31 @@
         border-right: 2px dashed var(--ink);
         font-weight: 600;
       }
-      .kart time b {
+      .card time b {
         font-size: 1.9rem;
         line-height: 1.1;
       }
-      .kart-alt div {
+      .card-body div {
         padding: 1rem 1.1rem;
       }
-      .kart h3 {
+      .card h3 {
         font-size: 1.2rem;
       }
-      .kart h3 a {
+      .card h3 a {
         text-decoration: none;
       }
-      .kart h3 a::after {
+      .card h3 a::after {
         content: "";
         position: absolute;
         inset: 0;
       }
-      .kart:hover h3 a {
+      .card:hover h3 a {
         text-decoration: underline;
       }
-      .kart p {
+      .card p {
         margin: 0.25rem 0 0;
       }
-      .favori {
+      .favorite {
         position: absolute;
         z-index: 1;
         top: 0.8rem;
@@ -356,36 +356,36 @@
         cursor: pointer;
         padding: 0;
       }
-      .favori path {
+      .favorite path {
         fill: none;
         stroke: var(--ink);
         stroke-width: 2;
       }
-      .favori[aria-pressed="true"] path {
+      .favorite[aria-pressed="true"] path {
         fill: var(--red);
         stroke: var(--red);
       }
-      .giris {
-        background: var(--yel);
+      .hero {
+        background: var(--yellow);
       }
-      .giris .sar {
+      .hero .container {
         display: grid;
         grid-template-columns: 1.1fr 1fr;
         align-items: center;
         gap: 3rem;
         padding: 3.5rem 0;
       }
-      .giris p {
+      .hero p {
         font-size: 1.2rem;
         max-width: 38ch;
         margin: 1.2rem 0 1.8rem;
       }
-      .giris img {
+      .hero img {
         width: 100%;
         border: 2px solid var(--ink);
         border-radius: 10px;
       }
-      .bolum {
+      .section {
         padding-top: 4rem;
       }
       details {
@@ -404,11 +404,11 @@
         margin: 0 0 1.2rem;
         max-width: 65ch;
       }
-      .sss {
+      .faq {
         margin-top: 1rem;
       }
       @media (max-width: 760px) {
-        .giris .sar {
+        .hero .container {
           grid-template-columns: 1fr;
           gap: 2rem;
           padding: 2.2rem 0;
@@ -417,19 +417,19 @@
     </style>
   </head>
   <body>
-    <a class="atla" href="#icerik">İçeriğe geç</a>
-    <header class="ust">
-      <div class="sar">
+    <a class="skip-link" href="#content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="container">
         <a class="logo" href="index.html">EventHub</a>
         <button
-          class="menu-ac"
+          class="menu-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="menu"
           onclick="
             this.setAttribute(
               'aria-expanded',
-              document.getElementById('menu').classList.toggle('acik'),
+              document.getElementById('menu').classList.toggle('open'),
             )
           "
         >
@@ -455,9 +455,9 @@
       </div>
     </header>
 
-    <main id="icerik">
-      <section class="giris">
-        <div class="sar">
+    <main id="content">
+      <section class="hero">
+        <div class="container">
           <div>
             <h1>Yaklaşan konser, festival ve tiyatro biletleri</h1>
             <p>
@@ -481,20 +481,21 @@
         </div>
       </section>
 
-      <section class="sar bolum">
+      <section class="container section">
         <h2>Yaklaşan etkinlikler</h2>
-        <ul class="kartlar" id="liste"></ul>
+        <ul class="cards" id="event-list"></ul>
         <script src="etkinlikler.js"></script>
         <script>
-          document.getElementById("liste").innerHTML = YAKLASANLAR.slice(0, 6)
-            .map((e) => kart(e))
-            .join("");
+          document.getElementById("event-list").innerHTML =
+            UPCOMING_EVENTS.slice(0, 6)
+              .map((e) => renderCard(e))
+              .join("");
         </script>
       </section>
 
-      <section class="sar bolum">
+      <section class="container section">
         <h2>Sık sorulan sorular</h2>
-        <div class="sss">
+        <div class="faq">
           <details>
             <summary>
               <h3>EventHub'da hangi etkinlikleri bulabilirim?</h3>
@@ -531,8 +532,8 @@
       </section>
     </main>
 
-    <footer class="alt">
-      <div class="sar">
+    <footer class="site-footer">
+      <div class="container">
         <nav aria-label="Alt menü">
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
