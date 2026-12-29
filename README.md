@@ -17,7 +17,7 @@ Konser, seminer, festival ve tiyatro etkinliklerini bir araya getiren, çok sayf
 
 ## PageSpeed sonuçları
 
-13 sayfanın her biri 28 Aralık 2026'da Google PageSpeed Insights ile ölçüldü. Hepsi aynı puanları aldı.
+13 sayfanın her biri Google PageSpeed Insights ile ölçüldü. Hepsi aynı puanları aldı.
 
 |          | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | -------- | :--------: | :-------------: | :----------------: | :-: |
